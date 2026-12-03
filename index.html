@@ -239,6 +239,30 @@
     font-size: clamp(0.72rem, 0.84vw, 0.88rem);
     padding: clamp(7px, 0.68vw, 9px) clamp(11px, 1.25vw, 18px);
   }
+  .header-instagram-link {
+    width: clamp(32px, 2.7vw, 38px);
+    height: clamp(32px, 2.7vw, 38px);
+    border-radius: 50%;
+    border: 1.5px solid rgba(58, 69, 41, 0.22);
+    background: var(--paper-soft);
+    color: var(--moss-deep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .header-instagram-link:hover,
+  .header-instagram-link:focus-visible {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .header-instagram-link svg {
+    width: 17px;
+    height: 17px;
+  }
   .mobile-menu-btn {
     display: none;
     background: rgba(44, 37, 29, 0.05);
@@ -372,6 +396,10 @@
     }
     .header-actions .btn {
       display: none;
+    }
+    .header-instagram-link {
+      width: 40px;
+      height: 40px;
     }
     .mobile-menu-btn {
       display: flex;
@@ -2303,6 +2331,32 @@
     font-family: var(--serif);
     font-size: 1.05rem;
   }
+  .contact-instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    background: rgba(251, 249, 245, 0.08);
+    border: 1px solid rgba(212, 193, 167, 0.38);
+    color: #FBF9F5;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .contact-instagram-link:hover,
+  .contact-instagram-link:focus-visible {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .contact-instagram-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
 
   /* Form Elements */
   .contact-form {
@@ -2401,6 +2455,18 @@
     font-size: 0.8rem;
     color: rgba(251, 249, 245, 0.65);
     line-height: 1.45;
+  }
+  .honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .contact-form button[type="submit"]:disabled {
+    opacity: 0.72;
+    cursor: wait;
   }
 
   @media (max-width: 992px) {
@@ -2554,6 +2620,39 @@
     gap: 14px;
     font-size: 0.84rem;
     color: var(--bark-soft);
+  }
+  .footer-instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--moss-deep);
+    transition: color 0.16s ease;
+  }
+  .footer-instagram-link:hover,
+  .footer-instagram-link:focus-visible {
+    color: var(--clay);
+  }
+  .footer-instagram-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(58, 69, 41, 0.22);
+    background: var(--paper-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .footer-instagram-link:hover .footer-instagram-icon,
+  .footer-instagram-link:focus-visible .footer-instagram-icon {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: #FFFFFF;
+  }
+  .footer-instagram-icon svg {
+    width: 15px;
+    height: 15px;
   }
 
 
@@ -2990,6 +3089,9 @@
 
     <!-- Zone 3: 1 primary action -->
     <div class="header-actions">
+      <a href="https://www.instagram.com/groundedplaylabsaba/" target="_blank" rel="noopener noreferrer" class="header-instagram-link" aria-label="Follow Grounded Play Labs on Instagram (@groundedplaylabsaba)" title="Grounded Play Labs on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      </a>
       <a href="#contact" class="btn btn-primary btn-sm">Schedule a Consultation</a>
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -3859,11 +3961,16 @@
             <div style="margin-top:12px; font-size:0.86rem; opacity:0.85;">
               Serving Southern California communities &amp; statewide remote consultation.
             </div>
+            <a href="https://www.instagram.com/groundedplaylabsaba/" target="_blank" rel="noopener noreferrer" class="contact-instagram-link" aria-label="Follow @groundedplaylabsaba on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>@groundedplaylabsaba</span>
+            </a>
           </div>
         </div>
 
         <!-- Interactive Consultation Form -->
-        <form class="contact-form" id="consultationForm">
+        <form class="contact-form" id="consultationForm" action="https://formsubmit.co/groundedplaylabs@gmail.com" method="POST">
+          <input type="text" name="_honey" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div>
             <span class="form-group-label">I am reaching out as a:</span>
             <div class="role-toggle-grid">
@@ -3931,7 +4038,7 @@
             <textarea id="message" name="message" class="form-textarea" placeholder="Tell us a bit about your child, team, or goals, and the best times to connect..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;">
+          <button type="submit" class="btn btn-primary" id="consultationSubmitBtn" style="width:100%;">
             Send Consultation Request
           </button>
 
@@ -4114,8 +4221,14 @@
       <div>
         © <span id="currentYear"></span> Grounded Play Labs. Founded by Jessica Lewis, MA, BCBA. All rights reserved.
       </div>
-      <div>
-        Grounded in Science. Inspired by Play. Focused on Growth.
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:18px;">
+        <a href="https://www.instagram.com/groundedplaylabsaba/" target="_blank" rel="noopener noreferrer" class="footer-instagram-link" aria-label="Follow @groundedplaylabsaba on Instagram">
+          <span class="footer-instagram-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </span>
+          <span>@groundedplaylabsaba</span>
+        </a>
+        <span>Grounded in Science. Inspired by Play. Focused on Growth.</span>
       </div>
     </div>
   </div>
@@ -4269,43 +4382,113 @@
 
   // Consultation Form Handling & Confirmation Modal
   const consultationForm = document.getElementById('consultationForm');
+  const consultationSubmitBtn = document.getElementById('consultationSubmitBtn');
   const confirmModal = document.getElementById('confirmModal');
+  const modalTitle = document.getElementById('modalTitle');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalEmailBtn = document.getElementById('modalEmailBtn');
   const modalMessage = document.getElementById('modalMessage');
 
+  const ROLE_LABELS = {
+    parent: 'Parent / Caregiver',
+    school: 'School / Educator',
+    agency: 'Agency / Clinic',
+    camp: 'Camp / Community'
+  };
+
   if (consultationForm && confirmModal) {
-    consultationForm.addEventListener('submit', function(e) {
+    let shouldResetOnClose = true;
+
+    consultationForm.addEventListener('submit', async function(e) {
       e.preventDefault();
       const formData = new FormData(consultationForm);
-      const name = formData.get('firstName') + ' ' + formData.get('lastName');
-      const email = formData.get('email');
-      const phone = formData.get('phone');
-      const message = formData.get('message') || '';
+      if (formData.get('_honey')) return;
+
+      const firstName = String(formData.get('firstName') || '').trim();
+      const lastName = String(formData.get('lastName') || '').trim();
+      const name = `${firstName} ${lastName}`.trim();
+      const email = String(formData.get('email') || '').trim();
+      const phone = String(formData.get('phone') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const roleLabel = ROLE_LABELS[currentRole] || 'Parent / Caregiver';
 
       const checkedServices = [];
       document.querySelectorAll('input[name="services"]:checked').forEach(cb => {
         checkedServices.push(cb.value);
       });
+      const servicesText = checkedServices.join(', ') || 'General Consultation';
 
-      const subject = encodeURIComponent(`Consultation Inquiry from ${name} [${currentRole.toUpperCase()}]`);
+      const subject = encodeURIComponent(`New Consultation Request from ${name} (${roleLabel})`);
       const body = encodeURIComponent(
         `Name: ${name}\n` +
-        `Role: ${currentRole}\n` +
+        `Role: ${roleLabel}\n` +
         `Email: ${email}\n` +
         `Phone: ${phone}\n` +
-        `Services Requested: ${checkedServices.join(', ') || 'General Consultation'}\n\n` +
-        `Message:\n${message}`
+        `Services Requested: ${servicesText}\n\n` +
+        `Message:\n${message || 'No additional message provided.'}`
       );
-
       modalEmailBtn.href = `mailto:groundedplaylabs@gmail.com?subject=${subject}&body=${body}`;
-      modalMessage.textContent = `Thank you, ${name}! We have received your inquiry regarding ${checkedServices.join(', ') || 'our practice'}. We will reach out to you at ${email} shortly.`;
-      confirmModal.classList.add('open');
+
+      if (consultationSubmitBtn) {
+        consultationSubmitBtn.disabled = true;
+        consultationSubmitBtn.textContent = 'Sending Request...';
+      }
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/groundedplaylabs@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            Name: name,
+            Role: roleLabel,
+            Email: email,
+            Phone: phone,
+            Services: servicesText,
+            Message: message || 'No additional notes provided.',
+            _subject: `New Consultation Request from ${name} — Grounded Play Labs`,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: ''
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        const isSuccess = response.ok && (result.success === true || result.success === 'true');
+        const needsActivation = typeof result.message === 'string' && result.message.toLowerCase().includes('activat');
+
+        if (isSuccess) {
+          shouldResetOnClose = true;
+          if (modalTitle) modalTitle.textContent = 'Thank You for Connecting!';
+          modalMessage.textContent = `Thank you, ${name}! Your consultation request regarding ${servicesText} has been sent directly to groundedplaylabs@gmail.com. Jessica will reach out to you at ${email} within 1–2 business days.`;
+        } else if (needsActivation) {
+          shouldResetOnClose = false;
+          if (modalTitle) modalTitle.textContent = 'One-Time Inbox Activation Sent';
+          modalMessage.textContent = `A one-time form activation link has just been sent to groundedplaylabs@gmail.com. Once activated, all future form submissions arrive straight in that inbox. You can also click Email Directly below to send your note right now.`;
+        } else {
+          throw new Error(result.message || 'Unable to send form');
+        }
+      } catch (err) {
+        shouldResetOnClose = false;
+        if (modalTitle) modalTitle.textContent = 'Complete Your Message via Email';
+        modalMessage.textContent = `We couldn't complete automatic delivery from your browser right now. Please click "Email Directly" below to send your prepared inquiry straight to groundedplaylabs@gmail.com.`;
+      } finally {
+        if (consultationSubmitBtn) {
+          consultationSubmitBtn.disabled = false;
+          consultationSubmitBtn.textContent = 'Send Consultation Request';
+        }
+        confirmModal.classList.add('open');
+      }
     });
 
     modalCloseBtn.addEventListener('click', () => {
       confirmModal.classList.remove('open');
-      consultationForm.reset();
+      if (shouldResetOnClose) {
+        consultationForm.reset();
+      }
     });
   }
 
