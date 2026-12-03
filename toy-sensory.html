@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensory Toys — Recommended Regulation Tools &amp; Tactile Guide | Grounded Play Labs</title>
+<meta name="description" content="Explore BCBA-recommended sensory toys, textured fidgets, weighted lap pads, and movement tools to support regulation and calm focus at home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F2EB;
+    --paper-soft: #FBF9F5;
+    --band: #ECEAE2;
+    --sand: #D4C1A7;
+    --sage: #9FA898;
+    --olive: #7B7746;
+    --moss-deep: #3A4529;
+    --clay: #C57E52;
+    --clay-deep: #A25837;
+    --bark: #2C251D;
+    --bark-soft: #5C5245;
+    --line: rgba(44, 37, 29, 0.12);
+    --shadow-soft: 0 16px 36px -18px rgba(44, 37, 29, 0.16);
+    --shadow-card: 0 10px 28px -12px rgba(44, 37, 29, 0.12);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --maxw: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--bark);
+    background: var(--paper);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--moss-deep);
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+  p { margin-bottom: 1rem; color: var(--bark-soft); max-width: 66ch; }
+  p:last-child { margin-bottom: 0; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 242, 235, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo-img {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(123, 119, 70, 0.3);
+  }
+  .brand-title-text {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--moss-deep);
+  }
+  .header-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .btn-back-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--bark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .btn-back-link:hover { color: var(--clay); }
+  .btn-cta {
+    background: var(--clay);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 9px 20px;
+    border-radius: 9999px;
+    transition: background-color 0.18s ease;
+  }
+  .btn-cta:hover { background: var(--clay-deep); }
+
+  .breadcrumb-bar {
+    padding: 24px 0 0;
+    font-size: 0.84rem;
+    color: var(--bark-soft);
+  }
+  .breadcrumb-bar a:hover { color: var(--clay); }
+
+  .guide-hero {
+    padding: 32px 0 64px;
+  }
+  .hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--clay);
+    margin-bottom: 14px;
+  }
+  .guide-hero h1 {
+    font-size: clamp(2.3rem, 4vw, 3.4rem);
+    margin-bottom: 18px;
+  }
+  .guide-hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.68;
+    color: var(--bark-soft);
+    margin-bottom: 32px;
+    max-width: 68ch;
+  }
+
+  .bcba-insight-box {
+    background: var(--band);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    border: 1px solid var(--line);
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .bcba-insight-copy h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  .bcba-quote {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--moss-deep);
+    margin-bottom: 14px;
+  }
+  .bcba-author {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--clay-deep);
+  }
+  .skills-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-pill {
+    background: var(--paper-soft);
+    border: 1px solid rgba(44, 37, 29, 0.1);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--moss-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-pill svg {
+    width: 16px;
+    height: 16px;
+    color: var(--olive);
+    flex-shrink: 0;
+  }
+
+  .toys-section {
+    padding: 16px 0 80px;
+  }
+  .section-heading {
+    margin-bottom: 36px;
+  }
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 8px;
+  }
+  .toys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 56px;
+  }
+  .toy-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .toy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+  .toy-badge-step {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+  .toy-card h3 {
+    font-size: 1.28rem;
+    margin-bottom: 10px;
+    color: var(--moss-deep);
+  }
+  .toy-card p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    margin-bottom: 18px;
+    flex-grow: 1;
+  }
+  .toy-meta-box {
+    background: var(--band);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: var(--bark);
+    line-height: 1.45;
+  }
+  .toy-meta-box strong {
+    color: var(--moss-deep);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .toy-find-section {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(197, 126, 82, 0.1);
+    border: 1.5px solid rgba(197, 126, 82, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--moss-deep);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .toy-find-section:hover,
+  .toy-find-section:focus-visible {
+    background: var(--clay);
+    border-color: var(--clay-deep);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .toy-find-section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toy-find-section-arrow {
+    font-size: 0.95rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .toy-find-section + .toy-find-section {
+    margin-top: 8px;
+  }
+  .toy-find-section.target-link {
+    background: rgba(194, 59, 43, 0.08);
+    border-color: rgba(194, 59, 43, 0.32);
+    color: #8E251A;
+  }
+  .toy-find-section.target-link:hover,
+  .toy-find-section.target-link:focus-visible {
+    background: #C23B2B;
+    border-color: #9E2B1E;
+    color: #FFFFFF;
+  }
+
+  .coaching-section {
+    background: var(--band);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    border: 1px solid var(--line);
+    margin-bottom: 64px;
+  }
+  .coaching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .coach-tip-card {
+    background: var(--paper-soft);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    border: 1px solid var(--line);
+  }
+  .coach-tip-card h3 {
+    font-size: 1.18rem;
+    margin-bottom: 8px;
+    color: var(--moss-deep);
+  }
+  .coach-tip-card p {
+    font-size: 0.91rem;
+    margin: 0;
+  }
+
+  .stages-nav-strip {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 64px;
+  }
+  .stages-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--olive);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .stages-links-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stage-nav-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px 12px;
+    text-align: center;
+    transition: all 0.18s ease;
+  }
+  .stage-nav-card:hover {
+    border-color: var(--clay);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+  .stage-nav-card.active {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: #FFFFFF;
+  }
+  .stage-nav-card.active h4, .stage-nav-card.active span {
+    color: #FFFFFF !important;
+  }
+  .stage-nav-card span {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--clay);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .stage-nav-card h4 {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--moss-deep);
+  }
+
+  .page-cta-strip {
+    background: var(--moss-deep);
+    border-radius: var(--radius-lg);
+    padding: 50px 40px;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .page-cta-strip h2 {
+    color: #FFFFFF;
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+  }
+  .page-cta-strip p {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 auto 24px;
+    max-width: 54ch;
+  }
+  .btn-primary-large {
+    background: var(--clay);
+    color: #FFFFFF;
+    padding: 14px 30px;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-block;
+    transition: background-color 0.18s ease;
+  }
+  .btn-primary-large:hover { background: var(--clay-deep); }
+
+  .site-footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--bark-soft);
+    text-align: center;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, a {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 1024px) {
+    .stages-links-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .bcba-insight-box { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+    .toys-grid { grid-template-columns: 1fr; }
+    .coaching-grid { grid-template-columns: 1fr; }
+    .stages-links-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .wrap {
+      padding: 0 16px;
+    }
+    .site-header {
+      padding: 10px 0;
+    }
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .brand-title-text {
+      font-size: 1.05rem;
+    }
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+    }
+    .header-nav-actions {
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-back-link {
+      font-size: 0.88rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-cta {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .breadcrumb-bar {
+      padding-top: 14px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .guide-hero {
+      padding: 20px 0 36px;
+    }
+    .guide-hero h1 {
+      font-size: clamp(1.8rem, 6.8vw, 2.3rem);
+      line-height: 1.2;
+    }
+    .guide-hero-lead {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .bcba-insight-box {
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 36px;
+    }
+    .bcba-insight-copy h2 {
+      font-size: 1.35rem;
+    }
+    .bcba-quote {
+      font-size: 0.98rem;
+    }
+    .skill-pill {
+      font-size: 0.82rem;
+      padding: 8px 12px;
+    }
+    .section-heading h2 {
+      font-size: 1.6rem;
+    }
+    .toys-grid {
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .toy-card {
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+    }
+    .toy-card h3 {
+      font-size: 1.18rem;
+    }
+    .coaching-section {
+      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 40px;
+    }
+    .coach-tip-card {
+      padding: 18px 16px;
+      border-radius: var(--radius-sm);
+    }
+    .stages-nav-strip {
+      padding: 32px 0;
+      margin-bottom: 40px;
+    }
+    .stages-links-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .stage-nav-card {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      padding: 12px 16px;
+    }
+    .stage-nav-card span {
+      margin-bottom: 0;
+      margin-right: 8px;
+    }
+    .page-cta-strip {
+      padding: 32px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 40px;
+    }
+    .page-cta-strip h2 {
+      font-size: 1.6rem;
+    }
+    .btn-primary-large {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html#home" class="brand-wordmark">
+      <img src="assets/logo.jpg?v=2" alt="Grounded Play Labs logo" class="brand-logo-img">
+      <span class="brand-title-text">Grounded Play Labs</span>
+    </a>
+
+    <div class="header-nav-actions">
+      <a href="index.html#extras" class="btn-back-link">
+        <span aria-hidden="true">←</span> Back to Main Site
+      </a>
+      <a href="index.html#contact" class="btn-cta">Schedule a Consultation</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="breadcrumb-bar">
+    <a href="index.html#home">Home</a> &gt; <a href="index.html#extras">Recommended Toys</a> &gt; <span>06. Sensory Toys</span>
+  </div>
+
+  <section class="guide-hero">
+    <span class="hero-tagline">Developmental Category 06</span>
+    <h1>Sensory Toys</h1>
+    <p class="guide-hero-lead">
+      Thoughtful tactile fidgets, weighted lap pads, compression swings, and soothing visual timers help children regulate their nervous systems, satisfy sensory curiosity safely, and settle into playful connection at their own pace.
+    </p>
+
+    <div class="bcba-insight-box">
+      <div class="bcba-insight-copy">
+        <h2>Regulation First, Learning Follows</h2>
+        <p class="bcba-quote">
+          "When a child's sensory needs are honored proactively—through calming deep pressure, rhythmic movement, or soothing tactile textures—communication and joyful connection come naturally without struggle."
+        </p>
+        <span class="bcba-author">— Jessica Lewis, MA, BCBA · Founder</span>
+      </div>
+      <div>
+        <h4 style="margin-bottom:14px; color:var(--moss-deep);">Core Developmental Skills Fostered:</h4>
+        <div class="skills-pill-group">
+          <div class="skill-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Nervous-System Regulation
+          </div>
+          <div class="skill-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Proprioceptive &amp; Body Awareness
+          </div>
+          <div class="skill-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Tactile Exploration &amp; Comfort
+          </div>
+          <div class="skill-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Transition Readiness &amp; Calm Focus
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toys-section">
+    <div class="section-heading">
+      <h2>Curated Sensory Tools &amp; Tactile Materials</h2>
+      <p>Screen-free, durable sensory supports chosen to invite calm engagement without overstimulation.</p>
+    </div>
+
+    <div class="toys-grid">
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 01</span>
+        <h3>Textured Silicone Fidgets &amp; Tactile Discs</h3>
+        <p>Quiet, washable silicone push-poppers, sensory worry stones, and textured palm discs in soothing muted tones.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Tactile discrimination, quiet self-soothing during waits or transitions, and gentle finger engagement.
+        </div>
+        <a href="https://www.amazon.com/s?k=silicone+sensory+worry+stones+textured+fidget+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Textured Silicone Fidgets and Tactile Discs on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=textured+sensory+fidget+stones+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Textured Silicone Fidgets and Tactile Discs on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 02</span>
+        <h3>Weighted Lap Pads &amp; Plush Compression Buddies</h3>
+        <p>Breathable cotton lap pads and soft weighted plush animals filled with quiet glass beads for gentle deep pressure.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Proprioceptive grounding, seated comfort during storytime or meals, and nervous-system calming.
+        </div>
+        <a href="https://www.amazon.com/s?k=weighted+lap+pad+sensory+plush+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Weighted Lap Pads and Plush Compression Buddies on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=weighted+sensory+plush+lap+pad+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Weighted Lap Pads and Plush Compression Buddies on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 03</span>
+        <h3>Indoor Compression Sensory Swing</h3>
+        <p>Soft, stretchy cotton-Lycra cocoon swing that offers gentle full-body hug pressure and slow rhythmic swinging.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Vestibular regulation, core stability, cozy retreat space, and joyful sensory-motor movement.
+        </div>
+        <a href="https://www.amazon.com/s?k=indoor+sensory+compression+swing+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Indoor Compression Sensory Swing on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=indoor+sensory+swing+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Indoor Compression Sensory Swing on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 04</span>
+        <h3>Liquid Motion Bubblers &amp; Sensory Tubes</h3>
+        <p>Shatterproof sensory bottles and slow-drip oil timers with soothing falling droplets and shifting colors.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Visual tracking, slow breath pacing, co-regulation during big feelings, and patient transition waiting.
+        </div>
+        <a href="https://www.amazon.com/s?k=liquid+motion+bubbler+sensory+calm+down+tubes" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Liquid Motion Bubblers and Sensory Tubes on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=sensory+calm+down+tubes+liquid+motion" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Liquid Motion Bubblers and Sensory Tubes on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 05</span>
+        <h3>Food-Grade Silicone Chewy Tools &amp; Vibrating Cushion</h3>
+        <p>Safe, textured oral-motor chew pendants and soft battery-operated vibrating cushions for sensory seekers.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Oral-sensory regulation, safe chewing alternatives, body awareness, and calming sensory input.
+        </div>
+        <a href="https://www.amazon.com/s?k=sensory+silicone+chew+necklace+vibrating+pillow+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Food-Grade Silicone Chewy Tools and Vibrating Cushion on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=sensory+chew+necklace+vibrating+cushion" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Food-Grade Silicone Chewy Tools and Vibrating Cushion on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="toy-card">
+        <span class="toy-badge-step">Sensory Item 06</span>
+        <h3>Textured Sensory Stepping Stones</h3>
+        <p>Non-slip, varied-height river stones with gentle bumpy patterns for creating indoor obstacle and movement paths.</p>
+        <div class="toy-meta-box">
+          <strong>Skill Focus:</strong>
+          Proprioceptive joint input, tactile foot exploration, bilateral balance, and purposeful movement breaks.
+        </div>
+        <a href="https://www.amazon.com/s?k=sensory+stepping+stones+textured+balance+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section" aria-label="Find Textured Sensory Stepping Stones on Amazon">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Find This Item on Amazon</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.target.com/s?searchTerm=sensory+stepping+stones+kids" target="_blank" rel="noopener noreferrer" class="toy-find-section target-link" aria-label="Find Textured Sensory Stepping Stones on Target">
+          <span class="toy-find-section-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+            <span>Find This Item on Target</span>
+          </span>
+          <span class="toy-find-section-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Parent Coaching Tips -->
+    <div class="coaching-section">
+      <h2 style="font-size:1.8rem; margin-bottom:12px;">Parent Coaching: Building a Supportive Sensory Basket</h2>
+      <p style="margin-bottom:28px;">Gentle ways to weave sensory regulation tools into everyday home routines with dignity and choice.</p>
+
+      <div class="coaching-grid">
+        <div class="coach-tip-card">
+          <h3>1. Honor Your Child's Sensory Preferences</h3>
+          <p>Some children crave big crashing, swinging, and deep weight, while others prefer soft quiet textures and low visual clutter. Follow your child's cues and never force an uncomfortable texture.</p>
+        </div>
+        <div class="coach-tip-card">
+          <h3>2. Offer Movement Before Tough Transitions</h3>
+          <p>A 3-minute stepping-stone path or cozy swing break before homework, dinner, or errands gives the nervous system organizing input ahead of time—preventing overwhelm before it starts.</p>
+        </div>
+        <div class="coach-tip-card">
+          <h3>3. Co-Regulate Together</h3>
+          <p>Sit nearby with a liquid motion timer or weighted lap pad during big emotional moments. Your calm, unhurried presence paired with a soothing sensory tool builds lifelong self-regulation skills.</p>
+        </div>
+        <div class="coach-tip-card">
+          <h3>4. Keep Options Visible &amp; Uncluttered</h3>
+          <p>Keep 2–3 trusted favorites in an accessible woven basket in your main living space and rotate other items every couple of weeks so they stay inviting without creating visual overload.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Switch between all 6 stages -->
+  <section class="stages-nav-strip">
+    <div class="stages-title">Explore All 6 Developmental Play Categories</div>
+    <div class="stages-links-grid">
+      <a href="toy-pretend.html" class="stage-nav-card">
+        <span>01</span>
+        <h4>Pretend Play</h4>
+      </a>
+      <a href="toy-constructive.html" class="stage-nav-card">
+        <span>02</span>
+        <h4>Constructive Play</h4>
+      </a>
+      <a href="toy-rules.html" class="stage-nav-card">
+        <span>03</span>
+        <h4>Games with Rules</h4>
+      </a>
+      <a href="toy-outside.html" class="stage-nav-card">
+        <span>04</span>
+        <h4>Outside Play</h4>
+      </a>
+      <a href="toy-tabletop.html" class="stage-nav-card">
+        <span>05</span>
+        <h4>Table Top Play</h4>
+      </a>
+      <a href="toy-sensory.html" class="stage-nav-card active">
+        <span>06</span>
+        <h4>Sensory Toys</h4>
+      </a>
+    </div>
+  </section>
+
+  <section class="page-cta-strip">
+    <h2>Support Your Child's Sensory &amp; Play Profile</h2>
+    <p>
+      Connect with Jessica Lewis, MA, BCBA, to learn how Grounded Play Labs integrates sensory-respectful strategies into individualized home and community care.
+    </p>
+    <a href="index.html#contact" class="btn-primary-large">Schedule a Free 20-Minute Consultation</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© Grounded Play Labs. Founded by Jessica Lewis, MA, BCBA. Grounded in Science. Inspired by Play. Focused on Growth.</p>
+  </div>
+</footer>
+
+</body>
+</html>

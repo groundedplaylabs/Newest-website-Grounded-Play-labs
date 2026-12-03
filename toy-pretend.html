@@ -357,14 +357,14 @@
   }
   .stages-links-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
   }
   .stage-nav-card {
     background: var(--paper-soft);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 16px 14px;
+    padding: 16px 12px;
     text-align: center;
     transition: all 0.18s ease;
   }
@@ -390,7 +390,7 @@
     margin-bottom: 2px;
   }
   .stage-nav-card h4 {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--moss-deep);
   }
@@ -442,6 +442,9 @@
     touch-action: manipulation;
   }
 
+  @media (max-width: 1024px) {
+    .stages-links-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 900px) {
     .bcba-insight-box { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
     .toys-grid { grid-template-columns: 1fr; }
@@ -940,9 +943,9 @@
     </div>
   </section>
 
-  <!-- Switch between all 5 stages -->
+  <!-- Switch between all 6 stages -->
   <section class="stages-nav-strip">
-    <div class="stages-title">Explore All 5 Developmental Play Categories</div>
+    <div class="stages-title">Explore All 6 Developmental Play Categories</div>
     <div class="stages-links-grid">
       <a href="toy-pretend.html" class="stage-nav-card active">
         <span>01</span>
@@ -963,6 +966,10 @@
       <a href="toy-tabletop.html" class="stage-nav-card">
         <span>05</span>
         <h4>Table Top Play</h4>
+      </a>
+      <a href="toy-sensory.html" class="stage-nav-card">
+        <span>06</span>
+        <h4>Sensory Toys</h4>
       </a>
     </div>
   </section>

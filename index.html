@@ -128,32 +128,38 @@
     position: sticky;
     top: 0;
     z-index: 50;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     background: rgba(244, 242, 235, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
   .header-inner {
-    max-width: var(--maxw);
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 8px 28px;
+    padding: clamp(6px, 0.85vw, 10px) clamp(12px, 1.8vw, 26px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: clamp(8px, 1.1vw, 18px);
   }
   /* Zone 1: Brand title, one line */
   .brand-wordmark {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: clamp(8px, 1vw, 14px);
     white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
+    flex: 0 1 auto;
   }
   .brand-logo-img {
-    width: 62px;
-    height: 62px;
+    width: clamp(40px, 4.3vw, 62px);
+    height: clamp(40px, 4.3vw, 62px);
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
     border: 1.5px solid rgba(123, 119, 70, 0.3);
   }
   header:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1) {
@@ -170,27 +176,37 @@
   }
   .brand-title-text {
     font-family: var(--serif);
-    font-size: 1.12rem;
+    font-size: clamp(0.88rem, 1.15vw, 1.12rem);
     font-weight: 600;
     color: var(--moss-deep);
     letter-spacing: -0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   /* Zone 2: Nav links */
+  .header-inner > nav {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+  }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: clamp(10px, 1.4vw, 22px);
+    justify-content: center;
+    gap: clamp(4px, 0.85vw, 18px);
     list-style: none;
     margin: 0;
     padding: 0;
+    max-width: 100%;
   }
   .nav-link {
-    font-size: 0.9rem;
+    font-size: clamp(0.68rem, 0.78vw, 0.86rem);
     font-weight: 500;
     color: var(--bark);
     white-space: nowrap;
     position: relative;
-    padding: 6px 4px;
+    padding: 6px clamp(2px, 0.25vw, 4px);
     transition: color 0.15s ease;
   }
   .nav-link:hover {
@@ -215,8 +231,13 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: clamp(8px, 1vw, 12px);
     flex-shrink: 0;
+    max-width: 100%;
+  }
+  .header-actions .btn {
+    font-size: clamp(0.72rem, 0.84vw, 0.88rem);
+    padding: clamp(7px, 0.68vw, 9px) clamp(11px, 1.25vw, 18px);
   }
   .mobile-menu-btn {
     display: none;
@@ -360,7 +381,7 @@
   /* ---------- Scroll Vine Rail (Desktop Companion) ---------- */
   .grow-rail {
     position: fixed;
-    left: 20px;
+    left: 14px;
     top: 0;
     height: 100vh;
     width: 24px;
@@ -402,6 +423,12 @@
     background: var(--clay);
     border-color: var(--clay);
     transform: translate(-50%, -50%) scale(1.3);
+  }
+  @media (min-width: 1101px) and (max-width: 1360px) {
+    .wrap {
+      padding-left: 68px;
+      padding-right: 36px;
+    }
   }
   @media (max-width: 1100px) {
     .grow-rail { display: none; }
@@ -1001,9 +1028,10 @@
     }
   }
 
-  /* ---------- How We Help / Our Approach (Haven-Inspired Layout) ---------- */
+  /* ---------- How We Help / Our Approach (Compact 2x2 Layout) ---------- */
   .how-we-help {
-    padding: 96px 0;
+    padding: clamp(22px, 3vh, 40px) 0;
+    border-top: 1px solid var(--line);
   }
   .section-intro-center {
     text-align: center;
@@ -1028,32 +1056,50 @@
     font-size: 1.08rem;
     margin: 0 auto;
   }
+  .how-we-help .section-intro-center {
+    max-width: 720px;
+    margin: 0 auto clamp(16px, 2vh, 24px);
+  }
+  .how-we-help .section-intro-center .section-kicker {
+    margin-bottom: 4px;
+  }
+  .how-we-help .section-intro-center h2 {
+    font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+    margin-bottom: 6px;
+  }
+  .how-we-help .section-intro-center p {
+    font-size: clamp(0.84rem, 0.94vw, 0.92rem);
+    line-height: 1.44;
+  }
 
-  /* 4-Card Photo Grid matching Haven image 2 */
+  /* 2x2 Photo Grid (2 on top, 2 on bottom) scaled to fit all 4 on one page */
   .approach-photo-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-    margin-bottom: 48px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    margin-bottom: 0;
+    align-items: stretch;
   }
   .approach-photo-card {
     background: var(--paper-soft);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--line);
     box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(165px, 41%) 1fr;
+    min-width: 0;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
   .approach-photo-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-soft);
   }
   .approach-card-img-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 16/10;
+    height: 100%;
+    min-height: 152px;
     overflow: hidden;
     background: var(--band);
   }
@@ -1061,6 +1107,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 35%;
     transition: transform 0.4s ease;
   }
   .approach-photo-card:hover .approach-card-img-wrap img {
@@ -1068,160 +1115,205 @@
   }
   .approach-card-tag {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: 10px;
+    left: 10px;
     background: rgba(251, 249, 245, 0.92);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(44, 37, 29, 0.1);
     border-radius: 9999px;
-    padding: 4px 12px;
-    font-size: 0.78rem;
+    padding: 3px 9px;
+    font-size: 0.7rem;
     font-weight: 600;
     color: var(--bark);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .approach-card-content {
-    padding: 24px 28px 28px;
+    padding: clamp(12px, 1.3vw, 16px) clamp(14px, 1.5vw, 18px);
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
+    justify-content: center;
+    min-width: 0;
   }
   .approach-card-content h3 {
-    font-size: 1.35rem;
-    margin-bottom: 10px;
+    font-size: clamp(0.98rem, 1.12vw, 1.12rem);
+    line-height: 1.24;
+    margin-bottom: 6px;
   }
   .approach-card-content p {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    margin-bottom: 16px;
-  }
-  .approach-card-footer {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--clay);
+    font-size: clamp(0.78rem, 0.85vw, 0.84rem);
+    line-height: 1.44;
+    margin-bottom: 0;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 860px) {
+    .approach-photo-card {
+      grid-template-columns: 1fr;
+    }
+    .approach-card-img-wrap {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 600px) {
     .approach-photo-grid { grid-template-columns: 1fr; }
   }
 
-  /* ---------- Full Services Section with Interactive Filter Tabs ---------- */
+  /* ---------- Full Services Section ---------- */
   .services-section {
-    background: var(--band);
-    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--band);
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(212, 193, 167, 0.34) 0%, transparent 44%),
+      radial-gradient(circle at 88% 22%, rgba(159, 168, 152, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 74% 88%, rgba(197, 126, 82, 0.12) 0%, transparent 46%),
+      radial-gradient(rgba(123, 119, 70, 0.11) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+    padding: clamp(22px, 3.2vh, 40px) 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
+  }
+  .services-section .wrap {
+    position: relative;
+    z-index: 1;
   }
   .services-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 32px;
-    margin-bottom: 40px;
+    gap: 16px;
+    margin-bottom: clamp(14px, 1.8vh, 22px);
     flex-wrap: wrap;
+  }
+  .services-header-text {
+    max-width: 72ch;
+  }
+  .services-header-text .section-kicker {
+    margin-bottom: 4px;
   }
   .services-header-text h2 {
-    font-size: clamp(2rem, 3.4vw, 2.7rem);
-    margin-bottom: 12px;
+    font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+    margin-bottom: 4px;
   }
-  .services-filter-tabs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    background: rgba(244, 242, 235, 0.7);
-    padding: 6px;
-    border-radius: 9999px;
-    border: 1px solid var(--line);
-  }
-  .filter-btn {
-    background: transparent;
-    border: none;
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    color: var(--bark-soft);
-    cursor: pointer;
-    transition: all 0.16s ease;
-    white-space: nowrap;
-  }
-  .filter-btn:hover {
-    color: var(--bark);
-  }
-  .filter-btn.active {
-    background: #FFFFFF;
-    color: var(--moss-deep);
-    box-shadow: 0 2px 8px rgba(44, 37, 29, 0.08);
+  .services-header-text p {
+    font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+    line-height: 1.42;
+    max-width: 66ch;
+    margin-bottom: 0;
   }
 
   .services-cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 16px);
+    align-items: stretch;
   }
   .service-card {
-    background: var(--paper-soft);
-    border-radius: var(--radius-lg);
-    padding: 32px 28px;
-    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #FFFFFF 0%, #FAF7F0 65%, #F2ECE0 100%);
+    border-radius: var(--radius-md);
+    padding: clamp(12px, 1.3vw, 16px) clamp(12px, 1.2vw, 15px);
+    border: 1.5px solid var(--line);
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  .service-card:hover {
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--clay);
+    opacity: 0.72;
+  }
+  #servicesContainer > .service-card:nth-child(2)::before {
+    background: var(--olive);
+  }
+  #servicesContainer > .service-card:nth-child(3)::before {
+    background: var(--sage);
+  }
+  #servicesContainer > .service-card:nth-child(4)::before {
+    background: var(--sand);
+  }
+  .service-card:hover,
+  .service-card:focus-within {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--clay);
+    box-shadow: 0 0 0 2px rgba(197, 126, 82, 0.28), var(--shadow-soft);
   }
   .service-card-num {
     font-family: var(--serif);
-    font-size: 1.15rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--clay);
-    margin-bottom: 14px;
-    display: block;
+    color: var(--clay-deep);
+    background: var(--clay-light);
+    border: 1px solid rgba(197, 126, 82, 0.22);
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  #servicesContainer > .service-card:nth-child(2) .service-card-num {
+    color: var(--moss-deep);
+    background: var(--sage-light);
+    border-color: rgba(123, 119, 70, 0.22);
+  }
+  #servicesContainer > .service-card:nth-child(3) .service-card-num {
+    color: var(--moss-deep);
+    background: #EAEFE6;
+    border-color: rgba(159, 168, 152, 0.35);
+  }
+  #servicesContainer > .service-card:nth-child(4) .service-card-num {
+    color: var(--bark);
+    background: var(--sand-light);
+    border-color: rgba(212, 193, 167, 0.55);
   }
   .service-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 12px;
+    font-size: clamp(0.9rem, 0.96vw, 1rem);
+    line-height: 1.22;
+    margin-bottom: 5px;
     color: var(--moss-deep);
   }
   .service-card p {
-    font-size: 0.93rem;
-    line-height: 1.62;
-    margin-bottom: 20px;
+    font-size: 0.76rem;
+    line-height: 1.38;
+    margin-bottom: 8px;
     flex-grow: 1;
   }
   .service-features-list {
     list-style: none;
-    padding-top: 16px;
+    padding-top: 8px;
     border-top: 1px dashed var(--line);
-    margin-bottom: 20px;
+    margin-bottom: 8px;
   }
   .service-features-list li {
-    font-size: 0.86rem;
+    font-size: 0.73rem;
+    line-height: 1.3;
     color: var(--bark);
-    margin-bottom: 8px;
+    margin-bottom: 3px;
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 5px;
   }
   .service-features-list li::before {
     content: '•';
     color: var(--olive);
-    font-size: 1.1rem;
+    font-size: 0.9rem;
   }
   .service-card .btn-card-inquire {
     margin-top: auto;
-    font-size: 0.86rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--clay);
     background: transparent;
@@ -1230,7 +1322,7 @@
     text-align: left;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     padding: 0;
   }
   .service-card .btn-card-inquire:hover {
@@ -1239,20 +1331,21 @@
   }
 
   .paper-meadow-band {
-    margin-top: 44px;
-    background: var(--paper-soft);
+    margin-top: 0;
+    margin-bottom: clamp(14px, 1.8vh, 22px);
+    background: linear-gradient(145deg, #FFFFFF 0%, #FAF7F0 65%, #F2ECE0 100%);
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 20px;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
     box-shadow: var(--shadow-card);
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 32px;
+    grid-template-columns: minmax(250px, 32%) 1fr;
+    gap: 24px;
     align-items: center;
   }
   .paper-meadow-media {
     position: relative;
-    border-radius: 18px;
+    border-radius: 12px;
     overflow: hidden;
     aspect-ratio: 16 / 9;
     background: #F4F2EB;
@@ -1265,24 +1358,32 @@
     display: block;
   }
   .paper-meadow-copy {
-    padding: 8px 10px 8px 4px;
+    padding: 2px 6px 2px 0;
+  }
+  .paper-meadow-copy .section-kicker {
+    margin-bottom: 4px;
   }
   .paper-meadow-copy h3 {
-    font-size: 1.5rem;
+    font-size: clamp(1.12rem, 1.5vw, 1.32rem);
     color: var(--moss-deep);
-    margin-bottom: 10px;
+    margin-bottom: 5px;
   }
   .paper-meadow-copy p {
-    font-size: 0.96rem;
-    line-height: 1.64;
-    margin-bottom: 20px;
+    font-size: 0.84rem;
+    line-height: 1.44;
+    margin-bottom: 10px;
+    max-width: 68ch;
+  }
+  .paper-meadow-copy .btn-sm {
+    padding: 7px 16px;
+    font-size: 0.82rem;
   }
 
-  @media (max-width: 1024px) {
-    .services-cards-grid { grid-template-columns: repeat(2, 1fr); }
-    .paper-meadow-band { grid-template-columns: 1fr; gap: 20px; }
+  @media (max-width: 960px) {
+    .services-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .paper-meadow-band { grid-template-columns: 1fr; gap: 16px; }
   }
-  @media (max-width: 680px) {
+  @media (max-width: 600px) {
     .services-cards-grid { grid-template-columns: 1fr; }
     .paper-meadow-band { padding: 14px; }
     .paper-meadow-copy { padding: 4px 4px 8px; }
@@ -1290,13 +1391,26 @@
 
   /* ---------- Who We Serve (Families, Schools, Agencies, Clinics, Camps) ---------- */
   .who-we-serve {
-    padding: 96px 0;
+    padding: clamp(28px, 3.6vh, 44px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .who-we-serve .section-intro-center {
+    margin-bottom: clamp(14px, 1.8vh, 22px);
+  }
+  .who-we-serve .section-intro-center h2 {
+    font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+    margin-bottom: 4px;
+  }
+  .who-we-serve .section-intro-center p {
+    font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+    line-height: 1.42;
+    margin-bottom: 0;
   }
   .paper-blocks-feature {
     position: relative;
-    max-width: 840px;
-    margin: 0 auto 44px;
-    border-radius: 26px;
+    max-width: 500px;
+    margin: 0 auto clamp(14px, 2vh, 22px);
+    border-radius: 18px;
     overflow: hidden;
     background: #F4F2EB;
     border: 1px solid var(--line);
@@ -1318,13 +1432,14 @@
   }
   .serve-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 15px);
   }
   .serve-card {
     position: relative;
-    border-radius: var(--radius-lg);
-    padding: 30px 24px 26px;
+    min-width: 0;
+    border-radius: var(--radius-md);
+    padding: clamp(13px, 1.35vw, 17px) clamp(12px, 1.15vw, 16px) clamp(12px, 1.2vw, 15px);
     border: 1.5px solid rgba(197, 126, 82, 0.2);
     display: flex;
     flex-direction: column;
@@ -1352,9 +1467,9 @@
     width: 0;
     height: 0;
     border-style: solid;
-    border-width: 0 26px 26px 0;
+    border-width: 0 20px 20px 0;
     border-color: transparent rgba(197, 126, 82, 0.12) transparent transparent;
-    border-top-right-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-md);
     pointer-events: none;
     transition: border-color 0.25s ease;
   }
@@ -1442,11 +1557,30 @@
     color: var(--moss-deep);
   }
 
+  /* 5. BCBA Mentorship: Warm sand/almond origami paper tone */
+  .serve-card:nth-child(5) {
+    background-color: #FAF6EC;
+    border-color: rgba(168, 134, 86, 0.26);
+  }
+  .serve-card:nth-child(5)::after {
+    border-color: transparent rgba(168, 134, 86, 0.14) transparent transparent;
+  }
+  .serve-card:nth-child(5):hover::after {
+    border-color: transparent rgba(168, 134, 86, 0.3) transparent transparent;
+  }
+  .serve-card:nth-child(5) .serve-icon {
+    color: #7C5B32;
+    border-color: rgba(168, 134, 86, 0.26);
+  }
+  .serve-card:nth-child(5) .serve-tags {
+    color: #7C5B32;
+  }
+
   /* Tactile papercraft icon badge */
   .serve-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     background: linear-gradient(145deg, #FFFFFF 0%, #F5EFE4 100%);
     border: 1px solid rgba(197, 126, 82, 0.2);
     box-shadow: 
@@ -1455,8 +1589,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .serve-icon svg {
+    width: 18px;
+    height: 18px;
   }
   .serve-card:hover .serve-icon {
     transform: scale(1.06) rotate(-2deg);
@@ -1465,22 +1603,22 @@
       0 6px 14px -3px rgba(44, 37, 29, 0.14);
   }
   .serve-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 10px;
+    font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+    margin-bottom: 6px;
     color: var(--moss-deep);
   }
   .serve-card p {
-    font-size: 0.91rem;
-    line-height: 1.58;
-    margin-bottom: 18px;
+    font-size: 0.78rem;
+    line-height: 1.44;
+    margin-bottom: 10px;
     flex-grow: 1;
     color: var(--bark);
   }
   .serve-tags {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    padding-top: 14px;
+    padding-top: 9px;
     border-top: 1px dashed rgba(44, 37, 29, 0.1);
   }
 
@@ -1832,6 +1970,7 @@
   .apple-pos-3 { top: 29%; left: 67%; }
   .apple-pos-4 { top: 47%; left: 19%; }
   .apple-pos-5 { top: 45%; left: 80%; }
+  .apple-pos-6 { top: 42%; left: 50%; }
 
   .apple-target-link {
     display: flex;
@@ -1988,6 +2127,9 @@
   }
   .play-tree-container.is-animating .tree-apple-node[data-step="5"] .apple-target-link {
     animation: applePopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards;
+  }
+  .play-tree-container.is-animating .tree-apple-node[data-step="6"] .apple-target-link {
+    animation: applePopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.85s forwards;
   }
   .play-tree-container.animation-completed .apple-target-link {
     opacity: 1 !important;
@@ -2394,7 +2536,8 @@
   .footer-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 14px 20px;
     list-style: none;
     font-size: 0.92rem;
     font-weight: 500;
@@ -2457,29 +2600,7 @@
     }
     .services-header {
       margin-bottom: 24px;
-      gap: 20px;
-    }
-    .services-filter-tabs {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      flex-wrap: nowrap;
-      padding: 6px 8px;
-      gap: 8px;
-      justify-content: flex-start;
-      border-radius: 16px;
-    }
-    .services-filter-tabs::-webkit-scrollbar {
-      display: none;
-    }
-    .filter-btn {
-      flex-shrink: 0;
-      padding: 10px 18px;
-      min-height: 44px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border-radius: 9999px;
+      gap: 16px;
     }
     .service-card {
       padding: 24px 20px;
@@ -2561,16 +2682,16 @@
       padding: 0 18px;
     }
     .header-inner {
-      padding: 8px 16px;
-      gap: 12px;
+      padding: 8px 14px;
+      gap: 10px;
     }
     .brand-logo-img {
-      width: 48px;
-      height: 48px;
+      width: clamp(40px, 11vw, 48px);
+      height: clamp(40px, 11vw, 48px);
     }
     .brand-title-text {
-      font-size: 1.02rem;
-      max-width: 200px;
+      font-size: clamp(0.92rem, 4.2vw, 1.05rem);
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -2678,11 +2799,11 @@
       font-size: 1.22rem;
     }
     .who-we-serve {
-      padding: 52px 0;
+      padding: 36px 0;
     }
     .serve-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 12px;
     }
     .about-section {
       padding: 52px 0;
@@ -2855,9 +2976,10 @@
           <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close navigation menu">&times;</button>
         </li>
         <li><a href="#about" class="nav-link">About Us</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
         <li><a href="#our-approach" class="nav-link">Our Approach</a></li>
         <li><a href="#who-we-serve" class="nav-link">Who We Serve</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#staff-training" class="nav-link">Social Development Program</a></li>
         <li><a href="#extras" class="nav-link">Recommended Toys</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li class="mobile-drawer-cta-wrap">
@@ -2963,10 +3085,10 @@
         <span class="founder-title-badge">Founder &amp; Clinical Director · Board Certified Behavior Analyst</span>
         
         <p>
-          Founded by Jessica Lewis, MA, BCBA, Grounded Play Labs was born from a deep conviction: behavioral science is most powerful when it is rooted in genuine human connection, dignity, and playful joy.
+          Founded by Jessica Lewis, MA, BCBA, Grounded Play Labs was born from a deep conviction: behavioral science is most powerful when it is rooted in genuine human connection, dignity, and playful joy. Across more than a decade in California public and private schools, clinical centers, family homes, recreational camps, and community settings, Jessica has partnered with students with autism, ADHD, and other developmental needs to build confidence, meaningful relationships, and lasting independence.
         </p>
         <p>
-          With over a decade of hands-on experience across California public and private schools, clinical centers, family homes, recreational camps, and community settings, Jessica combines evidence-based behavioral strategies with compassionate, developmentally appropriate approaches that foster confidence, independence, meaningful relationships, and lasting progress.
+          Her extensive experience includes supporting students with cerebral palsy, seizures, and medical or mobility needs—including feeding tubes, wheelchairs, walkers, leg braces, and cochlear implants—alongside learners across a rich spectrum of speech and communication profiles, from gestalt language speakers and children with apraxia to AAC device users, basic sign language, and more. By uniting evidence-based behavioral science with compassionate, individualized play, she ensures every student’s safety, voice, mobility, and individuality are respected and supported.
         </p>
 
         <div class="about-pillars-inline">
@@ -2981,6 +3103,273 @@
         </div>
 
         <a href="#contact" class="btn btn-primary btn-sm">Connect with Jessica</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR APPROACH / HOW WE HELP (COMPACT 2x2 PHOTO GRID) ==================== -->
+  <section class="how-we-help" id="our-approach">
+    <div class="wrap">
+      <div class="section-intro-center">
+        <span class="section-kicker">
+          <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#8CA067"/><path d="M2 15 L14 14 L22 4 Z" fill="#6F834D"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
+          A Philosophy of Care
+        </span>
+        <h2>Gentle guidance, meaningful growth.</h2>
+        <p>
+          At Grounded Play Labs, we know that every child and care setting is unique. That's why our approach is never one-size-fits-all. We focus on creating safe, nurturing spaces where children and care teams explore, learn, and thrive at their own pace—blending rigorous behavioral science with playful joy.
+        </p>
+      </div>
+
+      <!-- 4 Photo Cards matching Image 2 Layout with Diverse Kids -->
+      <div class="approach-photo-grid">
+        <!-- Card 1: Environment -->
+        <article class="approach-photo-card">
+          <div class="approach-card-img-wrap">
+            <img src="/src/assets/images/diverse_child_home_play_1792475371309.jpg" alt="Young Black child happily playing with natural wooden Montessori toys in sunlit living room" loading="lazy">
+            <span class="approach-card-tag">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              Environment
+            </span>
+          </div>
+          <div class="approach-card-content">
+            <h3>Home-based and natural spaces</h3>
+            <p>
+              We bring support into the comfort of your home, classroom, or community setting—creating familiar, low-pressure spaces where children feel safe to learn, explore, and grow without feeling like they are in a sterile clinic.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Method -->
+        <article class="approach-photo-card">
+          <div class="approach-card-img-wrap">
+            <img src="/src/assets/images/student_in_wheelchair_1796166486098.jpg" alt="Smiling East Asian girl with glasses seated in a pediatric wheelchair collaborating with a smiling therapist over sensory wooden puzzle materials" loading="lazy" referrerpolicy="no-referrer">
+            <span class="approach-card-tag">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+              Method
+            </span>
+          </div>
+          <div class="approach-card-content">
+            <h3>Blended science and play</h3>
+            <p>
+              We combine precision behavioral science with naturalistic, play-based strategies to create sessions that are engaging, respectful, and clinically effective. Skills grow out of genuine curiosity rather than repetitive drills.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Philosophy -->
+        <article class="approach-photo-card">
+          <div class="approach-card-img-wrap">
+            <img src="/src/assets/images/boy_rainbow_aac_tablet_1796172968166.jpg" alt="Smiling Jewish boy wearing a knit kippah proudly stacking colorful curved wooden rainbow arches with a sage-green pediatric AAC speech-generating tablet resting nearby on the rug" loading="lazy" referrerpolicy="no-referrer">
+            <span class="approach-card-tag">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              Philosophy
+            </span>
+          </div>
+          <div class="approach-card-content">
+            <h3>Child-led and assent-based</h3>
+            <p>
+              Children are the experts of their own experience. By honoring their interests, reading their cues, and prioritizing assent at every step, we cultivate intrinsic motivation, joyful engagement, and self-advocacy.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: Family -->
+        <article class="approach-photo-card">
+          <div class="approach-card-img-wrap">
+            <img src="/src/assets/images/diverse_family_coaching_1792475372603.jpg" alt="Loving South Asian family celebrating together as their young daughter solves a wooden shape puzzle" loading="lazy">
+            <span class="approach-card-tag">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              Family
+            </span>
+          </div>
+          <div class="approach-card-content">
+            <h3>Parent and caregiver partnership</h3>
+            <p>
+              You know your child better than anyone. We work side-by-side with families, providing practical coaching, easy routines, and emotional encouragement so progress made together lasts for years to come.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHO WE SERVE ==================== -->
+  <section class="who-we-serve" id="who-we-serve">
+    <div class="wrap">
+      <div class="section-intro-center">
+        <span class="section-kicker">
+          <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#8CA067"/><path d="M2 15 L14 14 L22 4 Z" fill="#6F834D"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Partners in Growth
+        </span>
+        <h2>Who We Serve</h2>
+        <p>
+          Providing customized behavioral expertise across a variety of environments throughout Southern California.
+        </p>
+      </div>
+
+      <!-- Papercraft Diverse Block-Builders Diorama -->
+      <div class="paper-blocks-feature">
+        <img src="/src/assets/images/paper_blocks_table_wheelchair_1796234438604.jpg" alt="Diverse origami papercraft children playing together around a wooden table with a colorful rainbow arch and stacking blocks, including an East Asian boy seated in a folded-paper wheelchair and a boy wearing a kippah and tzitzit" loading="lazy" referrerpolicy="no-referrer">
+      </div>
+
+      <div class="serve-grid">
+        <!-- 1. Families -->
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Families &amp; Caregivers</h3>
+          <p>In-home, clinic, and community-based play support, tailored daily routines, and compassionate parent coaching designed to bring peace and confidence to everyday moments.</p>
+          <span class="serve-tags">In-Home · Clinic · Community-Based</span>
+        </div>
+
+        <!-- 2. Schools -->
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          </div>
+          <h3>Schools &amp; Districts</h3>
+          <p>Classroom behavioral consultations, functional behavior assessments (FBAs), staff professional development, and practical IEP support for educators.</p>
+          <span class="serve-tags">Classrooms · Districts · Teams</span>
+        </div>
+
+        <!-- 3. Agencies & Clinics -->
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          </div>
+          <h3>Agencies &amp; Clinics</h3>
+          <p>Interactive staff workshops, RBT and clinical team training, play-based and assent-centered practice coaching, and hands-on skill-building that elevates clinical consistency.</p>
+          <span class="serve-tags">Staff Training · Team Workshops</span>
+        </div>
+
+        <!-- 4. Camps & Community -->
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </div>
+          <h3>Camps &amp; Community</h3>
+          <p>Counselor training, sensory inclusion strategies, and adaptive recreational program design so all children can experience the joy of camp and outdoor play.</p>
+          <span class="serve-tags">Recreation · Social Inclusion</span>
+        </div>
+
+        <!-- 5. BCBA Mentorship -->
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+          </div>
+          <h3>BCBA Mentorship</h3>
+          <p>BACB-aligned fieldwork supervision and individualized clinical mentorship, providing supervised hours for graduate students in master’s degree programs pursuing BCBA certification.</p>
+          <span class="serve-tags">BACB Supervision · Master’s Hours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPREHENSIVE SERVICES SECTION ==================== -->
+  <section class="services-section" id="services">
+    <div class="wrap">
+      <div class="services-header">
+        <div class="services-header-text">
+          <span class="section-kicker">Boutique Behavioral Practice</span>
+          <h2>Our Core Practice Offerings</h2>
+          <p>
+            Designed to support children, empower parents, and strengthen professional educational teams across California.
+          </p>
+        </div>
+      </div>
+
+      <!-- Papercraft Meadow & Kite Diorama Showcase -->
+      <div class="paper-meadow-band">
+        <div class="paper-meadow-media">
+          <img src="/src/assets/images/paper_meadow_kite_aac_1796234316018.jpg" alt="Origami papercraft children flying a terracotta diamond kite across layered sage-green folded paper hills, including a Black boy wearing a small folded-paper AAC communication tablet on a crossbody strap" loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="paper-meadow-copy">
+          <span class="section-kicker">
+            <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#D4845C"/><path d="M2 15 L14 14 L22 4 Z" fill="#A25837"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Naturalistic Growth
+          </span>
+          <h3>Play that carries into everyday life.</h3>
+          <p>
+            Whether practicing peer turn-taking in the yard, navigating a classroom transition, or sharing laughter at home, our goals follow children into the bright, open spaces where childhood happens.
+          </p>
+          <a href="#contact" class="btn btn-primary btn-sm">Schedule Discovery Call</a>
+        </div>
+      </div>
+
+      <div class="services-cards-grid" id="servicesContainer">
+        <!-- 01 California Self-Determination Program (SDP) -->
+        <div class="service-card" data-category="sdp">
+          <span class="service-card-num">01</span>
+          <h3>California Self-Determination Program (SDP)</h3>
+          <p>
+            Specialized person-centered planning, Social Development Program groups, and behavioral services tailored for participants in the California Regional Center Self-Determination Program. We work with your spending plan and independent facilitator to design personalized support.
+          </p>
+          <ul class="service-features-list">
+            <li>Regional Center SDP participant support</li>
+            <li>Person-centered behavioral &amp; social goals</li>
+            <li>Community integration &amp; life skills</li>
+            <li>Direct collaboration with facilitators &amp; FMS</li>
+          </ul>
+          <button class="btn-card-inquire" onclick="inquireService('California Self-Determination Program (SDP)')">
+            Inquire about SDP services <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- 02 Staff Training & Consultation -->
+        <div class="service-card" data-category="consulting">
+          <span class="service-card-num">02</span>
+          <h3>Staff Training &amp; Behavioral Consultation</h3>
+          <p>
+            Comprehensive consultative support and professional development for schools, clinical agencies, camps, and community care teams. We build clinical capacity, guide tier-1/tier-2 interventions, and train staff in positive behavioral approaches.
+          </p>
+          <ul class="service-features-list">
+            <li>Educator &amp; paraprofessional workshops</li>
+            <li>RBT supervision &amp; BCBA mentorship</li>
+            <li>Classroom environment optimization</li>
+            <li>De-escalation &amp; proactive coping tools</li>
+          </ul>
+          <button class="btn-card-inquire" onclick="inquireService('Staff Training & Behavioral Consultation')">
+            Inquire about staff training <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- 03 Functional Behavior Assessments (FBAs) -->
+        <div class="service-card" data-category="assessments">
+          <span class="service-card-num">03</span>
+          <h3>Functional Behavior Assessments (FBAs)</h3>
+          <p>
+            Comprehensive, individualized assessments conducted by Jessica Lewis, MA, BCBA. We look beyond surface behavior to identify the root communication, sensory, and environmental functions—translating findings into clear, respectful action plans.
+          </p>
+          <ul class="service-features-list">
+            <li>In-depth naturalistic observation</li>
+            <li>Collaborative caregiver &amp; teacher interviews</li>
+            <li>Targeted Behavior Intervention Plans (BIPs)</li>
+            <li>Objective data collection &amp; progress review</li>
+          </ul>
+          <button class="btn-card-inquire" onclick="inquireService('Functional Behavior Assessment (FBA)')">
+            Request an FBA consultation <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- 04 Parent Coaching & Family Support -->
+        <div class="service-card" data-category="family">
+          <span class="service-card-num">04</span>
+          <h3>Parent Coaching &amp; Training</h3>
+          <p>
+            Compassionate, non-judgmental guidance for moms, dads, and caregivers. We coach you through morning routines, bedtime, public outings, and big emotional moments, giving you tools that fit your family’s real-life lifestyle.
+          </p>
+          <ul class="service-features-list">
+            <li>1-on-1 collaborative coaching sessions</li>
+            <li>Home routine structuring &amp; visual supports</li>
+            <li>Sibling dynamics &amp; family connection</li>
+            <li>Stress reduction &amp; parent empowerment</li>
+          </ul>
+          <button class="btn-card-inquire" onclick="inquireService('Parent Coaching & Training')">
+            Explore parent coaching <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -3101,288 +3490,6 @@
             <span class="sdp-tab-focus">Self-determination, daily living &amp; community independence</span>
             <span class="sdp-tab-cue">View focus →</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== OUR APPROACH / HOW WE HELP (HAVEN-STYLE PHOTO GRID) ==================== -->
-  <section class="how-we-help" id="our-approach">
-    <div class="wrap">
-      <div class="section-intro-center">
-        <span class="section-kicker">
-          <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#8CA067"/><path d="M2 15 L14 14 L22 4 Z" fill="#6F834D"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
-          A Philosophy of Care
-        </span>
-        <h2>Gentle guidance, meaningful growth.</h2>
-        <p>
-          At Grounded Play Labs, we know that every child and care setting is unique. That's why our approach is never one-size-fits-all. We focus on creating safe, nurturing spaces where children and care teams explore, learn, and thrive at their own pace—blending rigorous behavioral science with playful joy.
-        </p>
-      </div>
-
-      <!-- 4 Photo Cards matching Image 2 Layout with Diverse Kids -->
-      <div class="approach-photo-grid">
-        <!-- Card 1: Environment -->
-        <article class="approach-photo-card">
-          <div class="approach-card-img-wrap">
-            <img src="/src/assets/images/diverse_child_home_play_1792475371309.jpg" alt="Young Black child happily playing with natural wooden Montessori toys in sunlit living room" loading="lazy">
-            <span class="approach-card-tag">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-              Environment
-            </span>
-          </div>
-          <div class="approach-card-content">
-            <h3>Home-based and natural spaces</h3>
-            <p>
-              We bring support into the comfort of your home, classroom, or community setting—creating familiar, low-pressure spaces where children feel safe to learn, explore, and grow without feeling like they are in a sterile clinic.
-            </p>
-            <div class="approach-card-footer">
-              <span>Naturalistic generalization</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: Method -->
-        <article class="approach-photo-card">
-          <div class="approach-card-img-wrap">
-            <img src="/src/assets/images/student_in_wheelchair_1796166486098.jpg" alt="Smiling East Asian girl with glasses seated in a pediatric wheelchair collaborating with a smiling therapist over sensory wooden puzzle materials" loading="lazy" referrerpolicy="no-referrer">
-            <span class="approach-card-tag">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
-              Method
-            </span>
-          </div>
-          <div class="approach-card-content">
-            <h3>Blended science and play</h3>
-            <p>
-              We combine precision behavioral science with naturalistic, play-based strategies to create sessions that are engaging, respectful, and clinically effective. Skills grow out of genuine curiosity rather than repetitive drills.
-            </p>
-            <div class="approach-card-footer">
-              <span>Evidence-based precision</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3: Philosophy -->
-        <article class="approach-photo-card">
-          <div class="approach-card-img-wrap">
-            <img src="/src/assets/images/boy_rainbow_aac_tablet_1796172968166.jpg" alt="Smiling Jewish boy wearing a knit kippah proudly stacking colorful curved wooden rainbow arches with a sage-green pediatric AAC speech-generating tablet resting nearby on the rug" loading="lazy" referrerpolicy="no-referrer">
-            <span class="approach-card-tag">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              Philosophy
-            </span>
-          </div>
-          <div class="approach-card-content">
-            <h3>Child-led and assent-based</h3>
-            <p>
-              Children are the experts of their own experience. By honoring their interests, reading their cues, and prioritizing assent at every step, we cultivate intrinsic motivation, joyful engagement, and self-advocacy.
-            </p>
-            <div class="approach-card-footer">
-              <span>Dignity-first learning</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Family -->
-        <article class="approach-photo-card">
-          <div class="approach-card-img-wrap">
-            <img src="/src/assets/images/diverse_family_coaching_1792475372603.jpg" alt="Loving South Asian family celebrating together as their young daughter solves a wooden shape puzzle" loading="lazy">
-            <span class="approach-card-tag">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-              Family
-            </span>
-          </div>
-          <div class="approach-card-content">
-            <h3>Parent and caregiver partnership</h3>
-            <p>
-              You know your child better than anyone. We work side-by-side with families, providing practical coaching, easy routines, and emotional encouragement so progress made together lasts for years to come.
-            </p>
-            <div class="approach-card-footer">
-              <span>Whole-family support</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== COMPREHENSIVE SERVICES SECTION ==================== -->
-  <section class="services-section" id="services">
-    <div class="wrap">
-      <div class="services-header">
-        <div class="services-header-text">
-          <span class="section-kicker">Boutique Behavioral Practice</span>
-          <h2>Our Core Practice Offerings</h2>
-          <p>
-            Designed to support children, empower parents, and strengthen professional educational teams across California.
-          </p>
-        </div>
-
-        <!-- Interactive Category Filter -->
-        <div class="services-filter-tabs" role="tablist" aria-label="Service categories">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Offerings</button>
-          <button class="filter-btn" data-filter="sdp" role="tab" aria-selected="false">Self-Determination</button>
-          <button class="filter-btn" data-filter="consulting" role="tab" aria-selected="false">Staff &amp; Consulting</button>
-          <button class="filter-btn" data-filter="assessments" role="tab" aria-selected="false">Assessments (FBAs)</button>
-          <button class="filter-btn" data-filter="family" role="tab" aria-selected="false">Parent Coaching</button>
-        </div>
-      </div>
-
-      <div class="services-cards-grid" id="servicesContainer">
-        <!-- 01 California Self-Determination Program (SDP) -->
-        <div class="service-card" data-category="sdp">
-          <span class="service-card-num">01</span>
-          <h3>California Self-Determination Program (SDP)</h3>
-          <p>
-            Specialized person-centered planning, Social Development Program groups, and behavioral services tailored for participants in the California Regional Center Self-Determination Program. We work with your spending plan and independent facilitator to design personalized support.
-          </p>
-          <ul class="service-features-list">
-            <li>Regional Center SDP participant support</li>
-            <li>Person-centered behavioral &amp; social goals</li>
-            <li>Community integration &amp; life skills</li>
-            <li>Direct collaboration with facilitators &amp; FMS</li>
-          </ul>
-          <button class="btn-card-inquire" onclick="inquireService('California Self-Determination Program (SDP)')">
-            Inquire about SDP services <span aria-hidden="true">→</span>
-          </button>
-        </div>
-
-        <!-- 02 Staff Training & Consultation -->
-        <div class="service-card" data-category="consulting">
-          <span class="service-card-num">02</span>
-          <h3>Staff Training &amp; Behavioral Consultation</h3>
-          <p>
-            Comprehensive consultative support and professional development for schools, clinical agencies, camps, and community care teams. We build clinical capacity, guide tier-1/tier-2 interventions, and train staff in positive behavioral approaches.
-          </p>
-          <ul class="service-features-list">
-            <li>Educator &amp; paraprofessional workshops</li>
-            <li>RBT supervision &amp; BCBA mentorship</li>
-            <li>Classroom environment optimization</li>
-            <li>De-escalation &amp; proactive coping tools</li>
-          </ul>
-          <button class="btn-card-inquire" onclick="inquireService('Staff Training & Behavioral Consultation')">
-            Inquire about staff training <span aria-hidden="true">→</span>
-          </button>
-        </div>
-
-        <!-- 03 Functional Behavior Assessments (FBAs) -->
-        <div class="service-card" data-category="assessments">
-          <span class="service-card-num">03</span>
-          <h3>Functional Behavior Assessments (FBAs)</h3>
-          <p>
-            Comprehensive, individualized assessments conducted by Jessica Lewis, MA, BCBA. We look beyond surface behavior to identify the root communication, sensory, and environmental functions—translating findings into clear, respectful action plans.
-          </p>
-          <ul class="service-features-list">
-            <li>In-depth naturalistic observation</li>
-            <li>Collaborative caregiver &amp; teacher interviews</li>
-            <li>Targeted Behavior Intervention Plans (BIPs)</li>
-            <li>Objective data collection &amp; progress review</li>
-          </ul>
-          <button class="btn-card-inquire" onclick="inquireService('Functional Behavior Assessment (FBA)')">
-            Request an FBA consultation <span aria-hidden="true">→</span>
-          </button>
-        </div>
-
-        <!-- 04 Parent Coaching & Family Support -->
-        <div class="service-card" data-category="family">
-          <span class="service-card-num">04</span>
-          <h3>Parent Coaching &amp; Training</h3>
-          <p>
-            Compassionate, non-judgmental guidance for moms, dads, and caregivers. We coach you through morning routines, bedtime, public outings, and big emotional moments, giving you tools that fit your family’s real-life lifestyle.
-          </p>
-          <ul class="service-features-list">
-            <li>1-on-1 collaborative coaching sessions</li>
-            <li>Home routine structuring &amp; visual supports</li>
-            <li>Sibling dynamics &amp; family connection</li>
-            <li>Stress reduction &amp; parent empowerment</li>
-          </ul>
-          <button class="btn-card-inquire" onclick="inquireService('Parent Coaching & Training')">
-            Explore parent coaching <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Papercraft Meadow & Kite Diorama Showcase -->
-      <div class="paper-meadow-band">
-        <div class="paper-meadow-media">
-          <img src="/src/assets/images/paper_meadow_kite_aac_1796234316018.jpg" alt="Origami papercraft children flying a terracotta diamond kite across layered sage-green folded paper hills, including a Black boy wearing a small folded-paper AAC communication tablet on a crossbody strap" loading="lazy" referrerpolicy="no-referrer">
-        </div>
-        <div class="paper-meadow-copy">
-          <span class="section-kicker">
-            <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#D4845C"/><path d="M2 15 L14 14 L22 4 Z" fill="#A25837"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
-            Naturalistic Growth
-          </span>
-          <h3>Play that carries into everyday life.</h3>
-          <p>
-            Whether practicing peer turn-taking in the yard, navigating a classroom transition, or sharing laughter at home, our goals follow children into the bright, open spaces where childhood happens.
-          </p>
-          <a href="#contact" class="btn btn-primary btn-sm">Schedule Discovery Call</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== WHO WE SERVE ==================== -->
-  <section class="who-we-serve" id="who-we-serve">
-    <div class="wrap">
-      <div class="section-intro-center">
-        <span class="section-kicker">
-          <svg viewBox="0 0 24 18" width="18" height="14" aria-hidden="true"><path d="M2 15 L10 3 L22 4 L14 14 Z" fill="#8CA067"/><path d="M2 15 L14 14 L22 4 Z" fill="#6F834D"/><path d="M1 16 L6 12" stroke="#5C3A21" stroke-width="1.4" stroke-linecap="round"/></svg>
-          Partners in Growth
-        </span>
-        <h2>Who We Serve</h2>
-        <p>
-          Providing customized behavioral expertise across a variety of environments throughout Southern California.
-        </p>
-      </div>
-
-      <!-- Papercraft Diverse Block-Builders Diorama -->
-      <div class="paper-blocks-feature">
-        <img src="/src/assets/images/paper_blocks_table_wheelchair_1796234438604.jpg" alt="Diverse origami papercraft children playing together around a wooden table with a colorful rainbow arch and stacking blocks, including an East Asian boy seated in a folded-paper wheelchair and a boy wearing a kippah and tzitzit" loading="lazy" referrerpolicy="no-referrer">
-      </div>
-
-      <div class="serve-grid">
-        <!-- 1. Families -->
-        <div class="serve-card">
-          <div class="serve-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <h3>Families &amp; Caregivers</h3>
-          <p>In-home play-based support, tailored daily routines, and compassionate parent coaching designed to bring peace and confidence to everyday household moments.</p>
-          <span class="serve-tags">Home · Community · Virtual</span>
-        </div>
-
-        <!-- 2. Schools -->
-        <div class="serve-card">
-          <div class="serve-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-          </div>
-          <h3>Schools &amp; Districts</h3>
-          <p>Classroom behavioral consultations, functional behavior assessments (FBAs), staff professional development, and practical IEP support for educators.</p>
-          <span class="serve-tags">Classrooms · Districts · Teams</span>
-        </div>
-
-        <!-- 3. Agencies & Clinics -->
-        <div class="serve-card">
-          <div class="serve-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-          </div>
-          <h3>Agencies &amp; Clinics</h3>
-          <p>Boutique BCBA consultation, RBT team training, clinical program reviews, and assent-centered supervision that elevates clinical consistency and outcomes.</p>
-          <span class="serve-tags">BCBA Mentorship · Supervision</span>
-        </div>
-
-        <!-- 4. Camps & Community -->
-        <div class="serve-card">
-          <div class="serve-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
-          </div>
-          <h3>Camps &amp; Community</h3>
-          <p>Counselor training, sensory inclusion strategies, and adaptive recreational program design so all children can experience the joy of camp and outdoor play.</p>
-          <span class="serve-tags">Recreation · Social Inclusion</span>
         </div>
       </div>
     </div>
@@ -3510,11 +3617,11 @@
         </span>
         <h2>Extras: Recommended Toys for Skill-Building</h2>
         <p>
-          Curated, screen-free ways to foster communication, fine motor coordination, and shared attention at home—click any numbered apple (1–5) on the tree to explore each developmental toy guide.
+          Curated, screen-free ways to foster communication, fine motor coordination, and shared attention at home—click any numbered apple (1–6) on the tree to explore each developmental toy guide.
         </p>
         <div class="tree-mobile-hint" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-          <span>Tap any apple (1–5) on the tree to open its toy guide</span>
+          <span>Tap any apple (1–6) on the tree to open its toy guide</span>
         </div>
       </div>
 
@@ -3653,6 +3760,31 @@
                 <div class="apple-tooltip" role="tooltip">
                   <h3 class="apple-tooltip-title">05 · Table Top Play</h3>
                   <p class="apple-tooltip-desc">Sensory sorting bins, textured puzzles, and beading kits—supporting calm focus, bilateral coordination, and tactile joy.</p>
+                  <span class="apple-tooltip-cta">Explore Toys &amp; Guide &rarr;</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- 6. Sensory Toys -->
+            <div class="tree-apple-node apple-pos-6" id="toy-sensory" data-step="6">
+              <a href="toy-sensory.html" class="apple-target-link" aria-label="Target 6: Sensory Toys — Explore Toys and Guide">
+                <div class="apple-svg-wrap">
+                  <svg viewBox="0 0 64 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 16 L33 4 L37 5 L35 17 Z" fill="#5C3A21"/>
+                    <path d="M35 12 C40 6 49 6 52 11 C46 15 39 15 35 12 Z" fill="#8CA067"/>
+                    <path d="M35 12 C42 10 47 10 52 11 C46 15 39 15 35 12 Z" fill="#6F834D"/>
+                    <path d="M32 21 L18 17 L9 28 L12 48 L24 63 L32 60 Z" fill="#D9533F"/>
+                    <path d="M32 21 L18 17 L9 28 L22 33 Z" fill="#E86F58"/>
+                    <path d="M32 21 L46 17 L55 28 L52 48 L40 63 L32 60 Z" fill="#C23B2B"/>
+                    <path d="M55 28 L52 48 L40 63 L32 60 L41 41 Z" fill="#9E2B1E"/>
+                    <path d="M32 21 L22 33 L32 60 L41 41 Z" fill="#D04734"/>
+                  </svg>
+                  <span class="apple-number-label">6</span>
+                </div>
+                <span class="apple-pill-caption">6 · Sensory Toys</span>
+                <div class="apple-tooltip" role="tooltip">
+                  <h3 class="apple-tooltip-title">06 · Sensory Toys</h3>
+                  <p class="apple-tooltip-desc">Textured fidgets, weighted lap pads, sensory swings, and calm-down tubes—supporting regulation and body awareness.</p>
                   <span class="apple-tooltip-cta">Explore Toys &amp; Guide &rarr;</span>
                 </div>
               </a>
@@ -3969,9 +4101,10 @@
 
       <ul class="footer-links">
         <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Services</a></li>
         <li><a href="#our-approach">Our Approach</a></li>
         <li><a href="#who-we-serve">Who We Serve</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#staff-training">Social Development Program</a></li>
         <li><a href="#extras">Recommended Toys</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -4091,29 +4224,6 @@
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
-  // Service Category Filter Tabs
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const serviceCards = document.querySelectorAll('.service-card');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-
-      const filter = btn.dataset.filter;
-      serviceCards.forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-
   // Role selector toggle on Consultation Form
   let currentRole = 'parent';
   const roleButtons = document.querySelectorAll('.role-toggle-btn');
@@ -4217,7 +4327,7 @@
       completionTimer = setTimeout(() => {
         treeContainer.classList.remove('is-animating');
         treeContainer.classList.add('animation-completed');
-      }, 2400);
+      }, 2700);
     }
 
     if ('IntersectionObserver' in window) {
